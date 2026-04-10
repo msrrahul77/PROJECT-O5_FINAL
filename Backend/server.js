@@ -26,7 +26,8 @@ app.get('/testApi', (req, res) => {
 });
 
 app.put('/api/users', (req, res) => {
-	console.log('29', req.body.name);
+	console.log('29', req.body);
+	// const {}
 	fs.readFile('./data/data.json', 'utf-8', (err, data) => {
 		if (err) {
 			console.log(err.message);
@@ -48,7 +49,10 @@ app.put('/api/users', (req, res) => {
 	});
 
 	fs.readFile('./data/data.json', 'utf8', (err, data) => {
-		if (err) return res.status(500).json({ error: 'Read error' });
+		if (err)
+			return res.status(500).json({
+				error: 'Read error'
+			});
 
 		let fileContent = JSON.parse(data);
 
@@ -70,8 +74,14 @@ app.put('/api/users', (req, res) => {
 			'./data/data.json',
 			JSON.stringify(fileContent, null, 2),
 			err => {
-				if (err) return res.status(500).json({ error: 'Write error' });
-				res.json({ message: 'Success!', updated: fileContent.homesection });
+				if (err)
+					return res.status(500).json({
+						error: 'Write error'
+					});
+				res.json({
+					message: 'Success!',
+					updated: fileContent.homesection
+				});
 			}
 		);
 	});
@@ -95,8 +105,7 @@ app.get('/new', (req, res) => {
 app.get('/users', (req, res) => {
 	fs.readFile('./data/data.json', 'utf-8', (err, data) => {
 		if (err) {
-			console.log(err.message);
-			res.status(200).json('eRROR FOUND');
+			return res.status(500).json({ error: 'Read error' });
 		}
 
 		try {
@@ -104,7 +113,7 @@ app.get('/users', (req, res) => {
 			console.log(jsonData.homesection);
 			res.json(jsonData.homesection);
 		} catch (error) {
-			console.log('Errro Foumnd');
+			return res.status(500).json({ error: 'Read error' });
 		}
 	});
 });
